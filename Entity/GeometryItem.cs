@@ -16,5 +16,9 @@ namespace BasarSoft.Entity
 
         [NotMapped]
         public string Wkt { get; set; } = string.Empty;
+        
+        // 🔹 Yeni alan: geometri kategorisi (A/B/C gibi)
+        public string Kind { get; set; } = string.Empty;
+
     }
 }

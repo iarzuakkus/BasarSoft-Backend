@@ -17,15 +17,27 @@ namespace BasarSoft.Data
             e.ToTable("points");
 
             e.HasKey(x => x.Id);
-            e.Property(x => x.Id).HasColumnName("id");
 
-            e.Property(x => x.Name).HasColumnName("name").HasMaxLength(50).IsRequired();
-            e.Property(x => x.Type).HasColumnName("type").IsRequired();
+            e.Property(x => x.Id)
+             .HasColumnName("id");
 
-            // SRID'i tip içinde veriyoruz -> HasSrid'e gerek yok
+            e.Property(x => x.Name)
+             .HasColumnName("name")
+             .HasMaxLength(50)
+             .IsRequired();
+
+            e.Property(x => x.Type)
+             .HasColumnName("type")
+             .IsRequired();
+
             e.Property(x => x.Geo)
              .HasColumnName("wkt")
              .HasColumnType("geometry(Geometry,4326)")
+             .IsRequired();
+
+            e.Property(x => x.Kind)   // 🔹 Kind mapping eklendi
+             .HasColumnName("kind")
+             .HasMaxLength(50)
              .IsRequired();
 
             e.HasIndex(x => x.Name).IsUnique();

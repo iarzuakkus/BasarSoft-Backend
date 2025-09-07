@@ -363,6 +363,10 @@
           "wkt": {
             "type": "string",
             "nullable": true
+          },
+          "kind": {
+            "type": "string",
+            "nullable": true
           }
         },
         "additionalProperties": false
@@ -383,6 +387,10 @@
             "format": "int32"
           },
           "wkt": {
+            "type": "string",
+            "nullable": true
+          },
+          "kind": {
             "type": "string",
             "nullable": true
           }
